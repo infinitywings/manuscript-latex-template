@@ -1,0 +1,31 @@
+% =============================================================================
+% TABLES AND FIGURES
+% =============================================================================
+% This section is optional and journal-specific.
+% Some journals want tables/figures embedded near first mention; others require
+% them at the end. Keep this file if you need the end-of-paper format.
+
+\providecommand{\sym}[1]{\ifmmode^{#1}\else\(^{#1}\)\fi}
+
+% -----------------------------------------------------------------------------
+% EXAMPLE FIGURE PLACEHOLDER
+% Replace this box with \includegraphics when figure assets are ready.
+% -----------------------------------------------------------------------------
+\begin{figure}[p]
+\centering
+\fbox{\parbox[c][2.2in][c]{0.85\textwidth}{\centering
+Figure placeholder.\newline
+Replace with: \texttt{\textbackslash includegraphics[width=0.9\textbackslash textwidth]\{figures/your\_figure.pdf\}}
+}}
+\caption{Example Figure Caption}
+\label{fig:example}
+\begin{minipage}{0.9\textwidth}
+\footnotesize
+\textit{Notes:} Explain what the figure shows, data sources, and any sample restrictions.
+\end{minipage}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+% EXAMPLE TABLE
+% -----------------------------------------------------------------------------
+\input{tables/Table1_main_results}

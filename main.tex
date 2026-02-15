@@ -1,0 +1,120 @@
+% =============================================================================
+% REUSABLE MANUSCRIPT TEMPLATE (DERIVED FROM manuscript-claude STRUCTURE)
+% =============================================================================
+% Purpose:
+% - Keep one top-level control file (`main.tex`) for formatting and ordering.
+% - Keep substantive writing in section files under `sections/`.
+% - Keep bibliography in `references.bib`.
+% - Keep table wrappers in `tables/` and figure files in `figures/`.
+% =============================================================================
+
+\documentclass[12pt,letterpaper]{article}
+
+% -----------------------------------------------------------------------------
+% Core packages
+% -----------------------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}           % Times-like font often used in management/accounting
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\doublespacing                  % Common working-paper requirement
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{float}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+
+\usepackage{natbib}
+\bibliographystyle{plainnat}    % Swap to journal .bst as needed
+
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{threeparttable}
+\usepackage{dcolumn}
+\newcolumntype{d}[1]{D{.}{.}{#1}}  % Decimal-aligned numeric columns in tables
+\usepackage[title]{appendix}
+
+% -----------------------------------------------------------------------------
+% Metadata macros (edit once; reused in title block)
+% -----------------------------------------------------------------------------
+\newcommand{\papertitle}{Title of Your Manuscript}
+\newcommand{\paperdate}{\today}
+\newcommand{\papernote}{Working paper. Please do not circulate without permission.}
+
+% Optional shorthand macros for recurring variable names (edit or remove)
+\newcommand{\MainVar}{\textsc{Main\_Variable}}
+\newcommand{\Outcome}{\textsc{Outcome\_Variable}}
+
+% -----------------------------------------------------------------------------
+% Title block
+% -----------------------------------------------------------------------------
+\title{\textbf{\papertitle}}
+
+\author{
+  Author One\thanks{Affiliation, address, and email.}
+  \and
+  Author Two\thanks{Affiliation, address, and email.}
+}
+
+\date{\paperdate\\[6pt]
+\small\textit{\papernote}}
+
+% =============================================================================
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+\pagenumbering{gobble}          % Suppress page numbering on title/abstract pages
+
+% -----------------------------------------------------------------------------
+% Abstract (kept in a separate file so coauthors can edit without touching main)
+% -----------------------------------------------------------------------------
+\input{sections/00_abstract}
+
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% -----------------------------------------------------------------------------
+% Main manuscript sections (one file per section)
+% Reorder by changing this list only.
+% -----------------------------------------------------------------------------
+\input{sections/01_introduction}
+\input{sections/02_literature}
+\input{sections/03_institutional}
+\input{sections/04_hypotheses}
+\input{sections/05_data}
+\input{sections/06_results}
+\input{sections/07_robustness}
+\input{sections/08_discussion}
+\input{sections/09_conclusion}
+
+% -----------------------------------------------------------------------------
+% References
+% -----------------------------------------------------------------------------
+\newpage
+\bibliography{references}
+
+% -----------------------------------------------------------------------------
+% Appendix
+% -----------------------------------------------------------------------------
+\newpage
+\begin{appendices}
+\input{sections/appendix}
+\end{appendices}
+
+% -----------------------------------------------------------------------------
+% Standalone tables and figures section (journal dependent)
+% -----------------------------------------------------------------------------
+\newpage
+\input{sections/10_tables_figures}
+
+\end{document}
